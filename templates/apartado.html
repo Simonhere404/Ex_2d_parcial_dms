@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Datos de {{ variable }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <a class="boton" href="/">Volver</a>
+
+        <div class="caja">
+            <h1>Datos de {{ variable|capitalize }}</h1>
+            <p>
+                En este apartado se muestran las graficas de {{ variable }} ya echas,
+                junto con sus calculos principales.
+            </p>
+        </div>
+
+        <div class="caja">
+            <h2>Frecuencia Absoluta (Grafica de barras)</h2>
+            <p>
+                Esta grafica muestra cuantas veses aparece cada dato de {{ variable }}.
+            </p>
+            <img class="grafica" src="/static/{{ variable }}_barras.png">
+        </div>
+
+        <div class="caja">
+            <h2>Frecuencia Relativa (Diagrama de pastel)</h2>
+            <p>
+                La frecuencia relativa muestra que parte o porcentaje representa cada dato
+                comparado con el total.
+            </p>
+            <img class="grafica" src="/static/{{ variable }}_pastel.png">
+        </div>
+
+        <div class="caja">
+            <h2>Frecuencia Acumulada</h2>
+            <p>
+                En esta grafica se va sumando cada frecuencia con las anteriores, por eso
+                la linea va subiendo poco a poco.
+            </p>
+            <img class="grafica" src="/static/{{ variable }}_acumulada.png">
+        </div>
+
+        <div class="caja">
+            <h2>Poligono de Frecuencias</h2>
+            <p>
+                Este poligono une las frecuencias con lineas para ver mejor como cambian
+                los valores.
+            </p>
+            <img class="grafica" src="/static/{{ variable }}_poligono.png">
+        </div>
+
+        <div class="caja">
+            <h2>Medidas de Tendencia Central</h2>
+            <div class="medidas">
+                <p><b>Media:</b> {{ media }}</p>
+                <p><b>Mediana:</b> {{ mediana }}</p>
+                <p><b>Moda:</b> {{ moda }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
